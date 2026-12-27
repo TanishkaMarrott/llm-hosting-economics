@@ -1,0 +1,34 @@
+{
+  "name": "4 x L4 server, four replicas of an ~8B model",
+  "description": "A Google Cloud g2-standard-48 (4 x L4) running one replica of an ~8B model per GPU, compared with hosted ~8B/9B APIs.",
+  "_sources": [
+    {"what": "g2-standard-48 (4 x L4) on-demand $4.001665392/h in us-central1; bundled machine price (GPUs + vCPU + RAM), divided by 4 here to get a per-GPU figure", "url": "https://cloud.google.com/products/compute/pricing/accelerator-optimized", "accessed": "2026-12-27"},
+    {"what": "Meta-Llama-3.1-8B-Instruct-Turbo $0.02 in / $0.04 out per 1M tokens", "url": "https://deepinfra.com/pricing", "accessed": "2026-12-27"},
+    {"what": "Qwen3.5 9B serverless $0.17 in / $0.25 out per 1M tokens", "url": "https://www.together.ai/pricing", "accessed": "2026-12-27"}
+  ],
+  "self_host": {
+    "gpu_label": "L4 (g2-standard-48)",
+    "gpu_hourly_price": 1.000416348,
+    "gpus_per_server": 4,
+    "_throughput_note": "ILLUSTRATIVE ASSUMPTION: 4 independent replicas at the same 400 tok/s assumed for one L4 in the single-L4 scenario.",
+    "throughput_tok_s": 1600,
+    "concurrency": 64,
+    "utilisation": 0.3,
+    "hours_on_per_day": 24,
+    "idle_policy": "always_on",
+    "_scale_to_zero_note": "ILLUSTRATIVE ASSUMPTIONS.",
+    "cold_start_min": 4,
+    "wakes_per_day": 6,
+    "idle_timeout_min": 10
+  },
+  "workload": {
+    "_note": "ILLUSTRATIVE ASSUMPTION: a chat-style request.",
+    "input_tokens": 1000,
+    "output_tokens": 250
+  },
+  "hosted_apis": [
+    {"name": "Together Qwen3.5 9B", "input_per_m": 0.17, "output_per_m": 0.25},
+    {"name": "DeepInfra Llama 3.1 8B Turbo", "input_per_m": 0.02, "output_per_m": 0.04}
+  ],
+  "requests_per_day": [1000, 10000, 100000, 500000, 2000000]
+}

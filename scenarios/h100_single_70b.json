@@ -1,0 +1,33 @@
+{
+  "name": "1 x H100 serving a 70B model (FP8)",
+  "description": "One rented H100 80 GB serving Llama 3.3 70B quantised to FP8, compared with a hosted API selling the same model per token.",
+  "_sources": [
+    {"what": "H100 PCIe on-demand $2.89/GPU-h (Secure Cloud)", "url": "https://www.runpod.io/pricing", "accessed": "2026-12-27"},
+    {"what": "For reference, not used: H100 PCIe 1x $3.79/GPU-h, H100 SXM 1x $4.89/GPU-h", "url": "https://lambda.com/pricing", "accessed": "2026-12-27"},
+    {"what": "Llama-3.3-70B-Instruct-Turbo $0.10 in / $0.32 out per 1M tokens", "url": "https://deepinfra.com/pricing", "accessed": "2026-12-27"}
+  ],
+  "self_host": {
+    "gpu_label": "H100 PCIe",
+    "gpu_hourly_price": 2.89,
+    "gpus_per_server": 1,
+    "_throughput_note": "ILLUSTRATIVE ASSUMPTION, not a measured or published figure. A 70B FP8 model leaves little room for KV cache on one 80 GB card, which limits batching.",
+    "throughput_tok_s": 1000,
+    "concurrency": 32,
+    "utilisation": 0.3,
+    "hours_on_per_day": 24,
+    "idle_policy": "always_on",
+    "_scale_to_zero_note": "ILLUSTRATIVE ASSUMPTIONS: ~70 GB of weights makes cold starts slow.",
+    "cold_start_min": 8,
+    "wakes_per_day": 6,
+    "idle_timeout_min": 10
+  },
+  "workload": {
+    "_note": "ILLUSTRATIVE ASSUMPTION: a chat-style request.",
+    "input_tokens": 1000,
+    "output_tokens": 250
+  },
+  "hosted_apis": [
+    {"name": "DeepInfra Llama 3.3 70B Turbo", "input_per_m": 0.10, "output_per_m": 0.32}
+  ],
+  "requests_per_day": [1000, 10000, 50000, 100000, 500000]
+}

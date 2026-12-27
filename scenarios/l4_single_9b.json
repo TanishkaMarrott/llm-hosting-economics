@@ -1,0 +1,34 @@
+{
+  "name": "1 x L4 serving a ~9B model",
+  "description": "One rented NVIDIA L4 (24 GB) serving a dense ~9B open model, compared with two hosted APIs selling the same model per token.",
+  "_sources": [
+    {"what": "L4 on-demand $0.69/GPU-h (Secure Cloud)", "url": "https://www.runpod.io/pricing", "accessed": "2026-12-27"},
+    {"what": "Qwen3.5 9B serverless $0.17 in / $0.25 out per 1M tokens", "url": "https://www.together.ai/pricing", "accessed": "2026-12-27"},
+    {"what": "Qwen3.5-9B $0.10 in / $0.15 out per 1M tokens", "url": "https://deepinfra.com/pricing", "accessed": "2026-12-27"}
+  ],
+  "self_host": {
+    "gpu_label": "L4",
+    "gpu_hourly_price": 0.69,
+    "gpus_per_server": 1,
+    "_throughput_note": "ILLUSTRATIVE ASSUMPTION, not a measured or published figure. Replace with your own benchmark (e.g. vLLM benchmark_serving at this input/output length).",
+    "throughput_tok_s": 400,
+    "concurrency": 16,
+    "utilisation": 0.3,
+    "hours_on_per_day": 24,
+    "idle_policy": "always_on",
+    "_scale_to_zero_note": "ILLUSTRATIVE ASSUMPTIONS: cold start, wakes/day and idle timeout depend on your platform, image size and traffic shape.",
+    "cold_start_min": 3,
+    "wakes_per_day": 6,
+    "idle_timeout_min": 10
+  },
+  "workload": {
+    "_note": "ILLUSTRATIVE ASSUMPTION: a chat-style request.",
+    "input_tokens": 1000,
+    "output_tokens": 250
+  },
+  "hosted_apis": [
+    {"name": "Together Qwen3.5 9B", "input_per_m": 0.17, "output_per_m": 0.25},
+    {"name": "DeepInfra Qwen3.5-9B", "input_per_m": 0.10, "output_per_m": 0.15}
+  ],
+  "requests_per_day": [1000, 10000, 50000, 100000, 500000]
+}
