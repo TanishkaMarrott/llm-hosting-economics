@@ -81,6 +81,7 @@ pip install -e ".[dev,plot]"         # or just: pip install pytest ruff matplotl
 python -m econ.cli --scenario scenarios/l4_single_9b.json
 python -m econ.cli --scenario scenarios/*.json --markdown    # Markdown tables
 python -m econ.plots --scenario scenarios/*.json --out docs/img
+python -m econ.purchase --scenario scenarios/l4x4_server_8b.json   # on-demand vs spot vs commitment
 pytest -q
 ```
 
@@ -112,6 +113,38 @@ Full tables (monthly cost at several volumes, utilisation sweep) and charts are 
 [`docs/break_even.md`](docs/break_even.md).
 
 ![Monthly cost vs requests/day, 1 x L4](docs/img/volume_l4_single_9b.png)
+
+## On-demand, spot or a commitment?
+
+[`econ/purchase.py`](econ/purchase.py) compares ways to buy the same server. On-demand
+bills the hours you use, a commitment bills every hour of its term, and spot adds the
+hours lost to reclaims and to capacity shortages. For the 4 x L4 server, at Google Cloud
+list prices accessed 2026-12-29:
+
+| Option | List $/h | Useful $/h | 8 h/day | 24 h/day | Break-even utilisation vs Together Qwen3.5 9B |
+|---|---:|---:|---:|---:|---:|
+| On-demand | $4.00 | $4.00 | $960/mo | $2,881/mo | 75% |
+| Spot | $2.39 | $2.59 | $621/mo | $1,862/mo | 48% |
+| 1-year commitment | $2.52 | $2.52 | $1,815/mo | $1,815/mo | 47% |
+| 3-year commitment | $1.80 | $1.80 | $1,297/mo | $1,297/mo | 34% |
+
+![Monthly cost by hours needed per day](docs/img/purchase_l4x4_server_8b.png)
+
+- **Hours per day decide it.** Against on-demand, the 1-year commitment wins above 15.1
+  hours a day and the 3-year above 10.8. Against spot, those rise to 23.4 and 16.7.
+- **The 3-year term pays back after 16.2 months** of 24/7 use. If you might drop the
+  model or the GPU before then, it is a bet, not a saving.
+- **Reclaims barely change the spot bill.** At 10 minutes lost each, it would take 58 a
+  day to reach the on-demand price. The real cost of spot is dropped requests and missing
+  capacity, which this model does not price.
+- **Mix them.** For an example day that swings between 2 and 8 servers, reserving 2 for
+  3 years and running the peak on spot costs $7,325 a month, against $13,085 all
+  on-demand.
+
+The reclaim rate (2/day), minutes lost, spot shortage (10%) and daily pattern are
+illustrative assumptions. Formulas, full tables and limits are in
+[`docs/purchase_options.md`](docs/purchase_options.md). To use your own prices, add
+`purchase_options` (and optionally `servers_by_hour`) to a scenario file.
 
 ## Key takeaways
 
@@ -157,9 +190,9 @@ are outside this model.
   same precision you would (some providers' "Turbo" variants are quantised), and that
   features such as prompt caching are priced in. Cached-input discounts make APIs
   cheaper for repeated long prompts and are not modelled.
-- **On-demand list prices only.** Reserved, spot and committed-use pricing, and API
-  volume discounts, change the answer. Prices also change often; re-check the pages
-  cited in each scenario.
+- **List prices only.** The main report uses on-demand GPU prices; spot and commitments
+  are covered separately by `econ.purchase`, for one scenario. API volume discounts are
+  not modelled. Prices change often; re-check the pages cited in each scenario.
 
 ## License
 

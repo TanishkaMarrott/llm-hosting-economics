@@ -20,6 +20,9 @@ class Scenario:
     requests_per_day: tuple[float, ...]
     gpu_label: str = "GPU"
     sources: tuple[dict[str, Any], ...] = field(default_factory=tuple)
+    # Optional, used by econ.purchase only.
+    purchase_options: tuple[dict[str, Any], ...] = field(default_factory=tuple)
+    servers_by_hour: tuple[int, ...] = field(default_factory=tuple)
 
 
 def _strip_notes(d: dict[str, Any]) -> dict[str, Any]:
@@ -39,6 +42,8 @@ def scenario_from_dict(data: dict[str, Any]) -> Scenario:
         requests_per_day=tuple(data.get("requests_per_day", (1_000, 10_000, 100_000))),
         gpu_label=gpu_label,
         sources=tuple(data.get("_sources", ())),
+        purchase_options=tuple(_strip_notes(o) for o in data.get("purchase_options", ())),
+        servers_by_hour=tuple(data.get("servers_by_hour", ())),
     )
 
 

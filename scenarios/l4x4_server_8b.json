@@ -2,6 +2,7 @@
   "name": "4 x L4 server, four replicas of an ~8B model",
   "description": "A Google Cloud g2-standard-48 (4 x L4) running one replica of an ~8B model per GPU, compared with hosted ~8B/9B APIs.",
   "_sources": [
+    {"what": "g2-standard-48 in us-central1: Spot $2.394592/h; resource-based committed use discount $2.521049212/h (1 year), $1.800749424/h (3 years)", "url": "https://cloud.google.com/products/compute/pricing/accelerator-optimized", "accessed": "2026-12-29"},
     {"what": "g2-standard-48 (4 x L4) on-demand $4.001665392/h in us-central1; bundled machine price (GPUs + vCPU + RAM), divided by 4 here to get a per-GPU figure", "url": "https://cloud.google.com/products/compute/pricing/accelerator-optimized", "accessed": "2026-12-27"},
     {"what": "Meta-Llama-3.1-8B-Instruct-Turbo $0.02 in / $0.04 out per 1M tokens", "url": "https://deepinfra.com/pricing", "accessed": "2026-12-27"},
     {"what": "Qwen3.5 9B serverless $0.17 in / $0.25 out per 1M tokens", "url": "https://www.together.ai/pricing", "accessed": "2026-12-27"}
@@ -30,5 +31,17 @@
     {"name": "Together Qwen3.5 9B", "input_per_m": 0.17, "output_per_m": 0.25},
     {"name": "DeepInfra Llama 3.1 8B Turbo", "input_per_m": 0.02, "output_per_m": 0.04}
   ],
-  "requests_per_day": [1000, 10000, 100000, 500000, 2000000]
+  "requests_per_day": [1000, 10000, 100000, 500000, 2000000],
+  "purchase_options": [
+    {"name": "On-demand", "kind": "on_demand", "server_hourly_price": 4.001665392},
+    {
+      "name": "Spot", "kind": "spot", "server_hourly_price": 2.394592,
+      "_note": "ILLUSTRATIVE ASSUMPTIONS: reclaim rate, minutes lost and spot shortage are not published figures. Measure your own zone.",
+      "interruptions_per_day": 2, "lost_min": 10, "unavailable_share": 0.1
+    },
+    {"name": "1-year commitment", "kind": "reserved", "server_hourly_price": 2.521049212, "term_months": 12},
+    {"name": "3-year commitment", "kind": "reserved", "server_hourly_price": 1.800749424, "term_months": 36}
+  ],
+  "_servers_by_hour_note": "ILLUSTRATIVE ASSUMPTION: servers needed in each hour from 00:00, a business-hours peak over a small overnight base.",
+  "servers_by_hour": [2, 2, 2, 2, 2, 2, 2, 3, 5, 7, 8, 8, 8, 8, 8, 8, 7, 6, 5, 4, 3, 3, 2, 2]
 }

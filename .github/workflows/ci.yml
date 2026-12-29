@@ -17,10 +17,12 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: pip install ruff pytest
+        run: pip install ruff pytest matplotlib
       - name: Lint
         run: |
           ruff check .
           ruff format --check .
       - name: Test
         run: pytest -q
+      - name: Run the purchase comparison
+        run: python -m econ.purchase --scenario scenarios/l4x4_server_8b.json
